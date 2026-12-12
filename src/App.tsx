@@ -748,7 +748,7 @@ export default function App() {
     photos[0]?.thumbnailUrl || photos[0]?.stampedUrl || CAMERA_SITE_FEEDS[0].url;
 
   return (
-    <div className="relative w-full h-[100dvh] max-w-[428px] mx-auto flex flex-col justify-between overflow-hidden bg-black shadow-2xl">
+    <div className="apple-camera-shell relative w-full h-[100dvh] max-w-[520px] mx-auto flex flex-col justify-between overflow-hidden bg-black shadow-2xl">
       {/* 1. FULL-BLEED CAMERA VIEWPORT LAYER */}
       <CameraViewport
         ref={cameraViewportRef}
@@ -817,11 +817,11 @@ export default function App() {
       </div>
 
       {/* 2. TOP HUD / STATUS BAR */}
-      <header className="relative z-20 w-full pt-safe pt-2 px-3 flex flex-col gap-2 pointer-events-auto bg-gradient-to-b from-black/95 via-black/75 to-transparent shrink-0">
+      <header className="apple-camera-header relative z-20 w-full pt-safe pt-2 px-3 flex flex-col gap-2 pointer-events-auto bg-gradient-to-b from-black/95 via-black/75 to-transparent shrink-0">
         {/* Row 1: Brand AK + Action Icons */}
         <div className="w-full flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-headline text-[24px] font-bold tracking-tight text-[#ffdad4] drop-shadow-md">
+            <span className="text-[15px] font-semibold tracking-tight text-white">
               AK
             </span>
           </div>
@@ -1030,15 +1030,15 @@ export default function App() {
       <div className="relative flex-1 w-full pointer-events-none" />
 
       {/* 4. BOTTOM CAPTURE DECK (FIRM BOTTOM DOCK) */}
-      <div className="relative z-20 w-full pointer-events-auto flex flex-col items-center gap-2 px-4 pb-2 bg-gradient-to-t from-black/95 via-black/75 to-transparent shrink-0">
+      <div className="apple-capture-deck relative z-20 w-full pointer-events-auto flex flex-col items-center gap-2 px-4 pb-2 bg-gradient-to-t from-black/95 via-black/75 to-transparent shrink-0">
         {/* Zoom Controls (.5x, 1x, 2x, 3x) */}
-        <div className="flex items-center gap-1.5 p-1 rounded-full hud-glass shadow-lg">
+        <div className="apple-zoom flex items-center gap-1.5 p-1 rounded-full hud-glass">
           {[0.5, 1.0, 2.0, 3.0].map((z) => (
             <button
               key={z}
               className={`w-9 h-9 rounded-full flex items-center justify-center text-[11px] transition-all cursor-pointer ${
                 zoom === z
-                  ? 'font-black bg-primary text-white shadow-sm scale-105'
+                  ? 'font-semibold bg-white/15 text-[#ffd60a] scale-105'
                   : 'font-bold text-white/70 hover:text-white'
               }`}
               onClick={() => {
@@ -1053,15 +1053,15 @@ export default function App() {
         </div>
 
         {/* Tactile Photo / Video Sliding Mode Switcher */}
-        <div className="relative flex items-center justify-center gap-8 py-1">
+        <div className="apple-mode-switch relative flex items-center justify-center gap-8 py-1">
           <button
             className={`relative text-[13px] tracking-widest uppercase cursor-pointer transition-all px-2 py-0.5 ${
               mode === 'PHOTO'
-                ? 'font-black text-amber drop-shadow-[0_0_8px_rgba(245,158,11,0.6)] scale-105'
+                ? 'font-semibold text-[#ffd60a]'
                 : 'font-semibold text-white/60 hover:text-white'
             }`}
             onClick={() => {
-              if (isRecording) setIsRecording(false);
+              if (isRecording) return;
               setMode('PHOTO');
               showToast('Mode: PHOTO (High-Res Watermark Stamped)', 'photo_camera');
             }}
@@ -1069,14 +1069,14 @@ export default function App() {
           >
             PHOTO
             {mode === 'PHOTO' && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-amber rounded-full shadow-[0_0_6px_#f59e0b]"></span>
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#ffd60a] rounded-full"></span>
             )}
           </button>
 
           <button
             className={`relative text-[13px] tracking-widest uppercase cursor-pointer transition-all px-2 py-0.5 ${
               mode === 'VIDEO'
-                ? 'font-black text-primary drop-shadow-[0_0_8px_rgba(255,85,64,0.6)] scale-105'
+                ? 'font-semibold text-[#ffd60a]'
                 : 'font-semibold text-white/60 hover:text-white'
             }`}
             onClick={() => {
@@ -1087,7 +1087,7 @@ export default function App() {
           >
             VIDEO
             {mode === 'VIDEO' && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] bg-primary rounded-full shadow-[0_0_6px_#ff5540]"></span>
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#ffd60a] rounded-full"></span>
             )}
           </button>
         </div>
@@ -1096,7 +1096,7 @@ export default function App() {
         <div className="w-full max-w-sm flex items-center justify-between px-2">
           {/* Evidence Thumbnail Button */}
           <button
-            className="relative w-12 h-12 rounded-xl overflow-hidden bg-black/60 border border-white/20 shadow-xl active:scale-95 transition-transform cursor-pointer"
+            className="relative w-12 h-12 rounded-lg overflow-hidden bg-black/60 border border-white/20 shadow-xl active:scale-95 transition-transform cursor-pointer"
             onClick={() => setActiveTab('gallery')}
             title="Open IndexedDB Evidence Gallery"
             type="button"
@@ -1139,21 +1139,18 @@ export default function App() {
 
           {/* Storage Engine / Config Button */}
           <button
-            aria-label="Open Configuration & Settings"
+            aria-label="Switch front or rear camera"
             className="flex flex-col items-center justify-center w-12 h-12 rounded-full hud-glass text-[#ffdad4] hover:text-white active:scale-95 transition-all shadow-xl cursor-pointer"
-            onClick={() => setOpenDrawer('config')}
+            onClick={handleFlipLens}
             type="button"
           >
-            <span className="material-symbols-outlined text-[20px] text-primary">tune</span>
-            <span className="text-[8px] font-black tracking-wider uppercase text-white/90">
-              CONFIG
-            </span>
+            <span className="material-symbols-outlined text-[26px] text-white">cameraswitch</span>
           </button>
         </div>
       </div>
 
       {/* 5. FIXED 4-TAB NAVIGATION DOCK */}
-      <nav className="relative w-full z-30 pb-safe bg-[#1a0c0a]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-2px_15px_rgba(0,0,0,0.7)] shrink-0">
+      <nav className="apple-camera-nav relative w-full z-30 pb-safe bg-[#1a0c0a]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-2px_15px_rgba(0,0,0,0.7)] shrink-0">
         <div className="flex justify-around items-center h-16 px-1">
           <button
             className={`flex flex-col items-center justify-center min-w-[64px] min-h-[44px] active:scale-95 transition-all cursor-pointer ${
