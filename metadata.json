@@ -1,0 +1,11 @@
+{
+  "name": "AK Field Pro — Integrated Camera, Gallery & Map",
+  "description": "Field QA/QC inspection camera with kinetic trade selector, GPS telemetry overlay, audit reporting, evidence gallery vault, and live map geofence tracking.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
