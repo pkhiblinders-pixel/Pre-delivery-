@@ -287,7 +287,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
 
     return (
       <div
-        className="absolute inset-0 z-0 overflow-hidden bg-black select-none pointer-events-auto cursor-crosshair"
+        className="apple-viewfinder absolute inset-0 z-0 overflow-hidden bg-black select-none pointer-events-auto cursor-crosshair"
         onClick={handleTapToFocus}
       >
         <canvas ref={canvasRef} className="hidden" />
@@ -318,7 +318,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
         )}
 
         {/* Cinematic Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-transparent to-black/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30 pointer-events-none" />
 
         {/* Optical Rule-of-Thirds Grid */}
         {gridEnabled && (
@@ -338,7 +338,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
 
         {/* Camera Permission / Recovery Banner if real camera isn't active */}
         {!useRealCamera && (
-          <div className="absolute top-20 inset-x-4 z-40 flex items-center justify-between p-2.5 rounded-xl bg-[#210e0b]/90 border border-primary/50 text-white shadow-2xl backdrop-blur-md">
+          <div className="apple-camera-permission absolute inset-x-4 z-40 flex items-center justify-between p-2.5 rounded-xl bg-[#210e0b]/90 border border-primary/50 text-white shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-2 min-w-0">
               <span className="material-symbols-outlined text-primary text-[20px] shrink-0 animate-pulse">
                 videocam
@@ -372,7 +372,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
 
         {/* Real Camera Active Status Pill */}
         {useRealCamera && (
-          <div className="absolute top-20 left-4 z-30 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-emerald-400/40 text-emerald-400 font-mono text-[9px] font-bold backdrop-blur-md">
+          <div className="apple-camera-live absolute left-4 z-30 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-emerald-400/40 text-emerald-400 font-mono text-[9px] font-bold backdrop-blur-md">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
             <span>LIVE HARDWARE LENS ({facingMode === 'environment' ? 'REAR' : 'FRONT'})</span>
           </div>
@@ -387,7 +387,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
         )}
 
         {/* Quick Lens Auxiliary Buttons (Right Side) */}
-        <div className="absolute right-3 top-36 z-30 flex flex-col gap-2 pointer-events-auto">
+        <div className="apple-lens-tools absolute right-3 z-30 flex flex-col gap-2 pointer-events-auto">
           {/* Flip Lens (Front / Rear) */}
           <button
             className="w-9 h-9 rounded-full bg-black/70 hud-glass border border-white/20 flex items-center justify-center text-white hover:text-amber active:scale-95 transition-transform cursor-pointer"
@@ -435,7 +435,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
         </div>
 
         {/* Left Quick Action Keys (Icon-only: FL, Trade) */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 z-30 pointer-events-auto flex flex-col gap-2">
+        <div className="apple-field-rail absolute left-2 top-1/2 -translate-y-1/2 z-30 pointer-events-auto flex flex-col gap-2">
           {onOpenFloorDial && (
             <button
               className="w-11 h-11 rounded-r-2xl bg-black/90 hud-glass border-r border-y border-amber/70 shadow-2xl active:scale-95 transition-all text-amber hover:text-white flex items-center justify-center cursor-pointer"
@@ -479,7 +479,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
         </div>
 
         {/* Right Quick Action Keys (Icon-only: Space/Staircase, Sub-Activity) */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 z-30 pointer-events-auto flex flex-col gap-2">
+        <div className="apple-field-rail absolute right-2 top-1/2 -translate-y-1/2 z-30 pointer-events-auto flex flex-col gap-2">
           {onOpenSpaceDial && (
             <button
               className="w-11 h-11 rounded-l-2xl bg-black/90 hud-glass border-l border-y border-accent/70 shadow-2xl active:scale-95 transition-all text-accent hover:text-white flex items-center justify-center cursor-pointer"
@@ -507,7 +507,7 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
         </div>
 
         {/* Central Viewfinder Reticle */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div className="hidden">
           <div className="relative w-64 h-64 flex items-center justify-center">
             {/* Corner brackets */}
             <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-white/70" />
@@ -525,17 +525,17 @@ export const CameraViewport = forwardRef<CameraViewportHandle, CameraViewportPro
 
         {/* Video Mode Real-time HUD Recording Indicator */}
         {mode === 'VIDEO' && (
-          <div className="absolute top-36 inset-x-0 z-30 flex flex-col items-center gap-1 pointer-events-none">
+          <div className="apple-record-status absolute inset-x-0 z-30 flex flex-col items-center gap-1 pointer-events-none">
             {isRecording ? (
               <div className="px-3.5 py-1.5 rounded-full bg-red-600/90 text-white font-mono text-xs font-black flex items-center gap-2 shadow-2xl animate-pulse border border-white/30">
                 <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
                 <span>REC {formatTimer(recordingSeconds)}</span>
-                <span className="text-[10px] text-white/80 font-sans font-bold">1080p 60fps</span>
+                <span className="text-[10px] text-white/80 font-sans font-bold"></span>
               </div>
             ) : (
               <div className="px-3 py-1 rounded-full bg-black/80 hud-glass text-white/80 font-mono text-[10px] font-bold flex items-center gap-1.5 border border-white/10">
                 <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                <span>VIDEO STANDBY • 1080p 60FPS</span>
+                <span>VIDEO STANDBY</span>
               </div>
             )}
           </div>
